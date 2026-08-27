@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday JUVE 🎂</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  min-height:100%;
+  background:#000;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+.scene{
+  width:100%;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 15%,#291130 0%,#100812 35%,#000 80%);
+}
+
+#opening{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+
+.title{
+  font-size:clamp(38px,10vw,75px);
+  letter-spacing:4px;
+  margin-bottom:12px;
+  text-shadow:
+    0 0 10px #ff39c9,
+    0 0 30px #ff00cc,
+    0 0 60px #6b00ff;
+}
+
+.subtitle{
+  color:#ddd;
+  font-size:17px;
+  margin-bottom:35px;
+}
+
+/* 3D-style heart made from small cubes */
+
+.dice-heart{
+  width:260px;
+  height:230px;
+  position:relative;
+  animation:floatHeart 3s infinite ease-in-out;
+  margin-bottom:30px;
+}
+
+.cube{
+  position:absolute;
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background:linear-gradient(
+    145deg,
+    #ff8ce9,
+    #9b17e8,
+    #44006f
+  );
+  box-shadow:
+    inset 5px 5px 10px rgba(255,255,255,.4),
+    inset -8px -8px 12px rgba(0,0,0,.4),
+    0 0 18px #ff00d4;
+}
+
+.c1{left:55px;top:5px}
+.c2{left:110px;top:5px}
+.c3{left:0;top:55px}
+.c4{left:55px;top:55px}
+.c5{left:110px;top:55px}
+.c6{left:165px;top:55px}
+.c7{left:27px;top:108px}
+.c8{left:82px;top:108px}
+.c9{left:137px;top:108px}
+.c10{left:82px;top:160px}
+
+.start-btn,.cut-btn{
+  border:none;
+  padding:17px 30px;
+  border-radius:50px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(90deg,#ff42c8,#a64dff,#43dfff);
+  color:#120012;
+  box-shadow:0 0 30px #ff2cc8;
+}
+
+.start-btn:active,.cut-btn:active{
+  transform:scale(.95);
+}
+
+.tiny{
+  margin-top:15px;
+  color:#aaa;
+  font-size:12px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* COUNTDOWN */
+
+.center-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.number{
+  font-size:220px;
+  font-weight:900;
+  text-shadow:
+    0 0 20px #ff00cc,
+    0 0 60px #9d00ff;
+  animation:pop .8s ease;
+}
+
+@keyframes pop{
+  0%{
+    transform:scale(.2);
+    opacity:0;
+  }
+  70%{
+    transform:scale(1.2);
+  }
+  100%{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* LOADING */
+
+.loader{
+  width:230px;
+  height:12px;
+  border-radius:20px;
+  background:#222;
+  overflow:hidden;
+  box-shadow:0 0 20px #a100ff;
+}
+
+.loader span{
+  display:block;
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#ff00c8,#9b4dff,#00d9ff);
+  animation:load 2.5s forwards;
+}
+
+.loading-text{
+  margin-top:22px;
+  letter-spacing:3px;
+  color:#ddd;
+}
+
+@keyframes load{
+  to{width:100%}
+}
+
+/* LETTER */
+
+.envelope{
+  width:min(85vw,390px);
+  height:250px;
+  border:2px solid #ff69db;
+  border-radius:15px;
+  position:relative;
+  background:linear-gradient(135deg,#1e1e1e,#050505);
+  box-shadow:0 0 35px #8c00c8;
+  cursor:pointer;
+}
+
+.envelope::before{
+  content:"💌";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:90px;
+}
+
+.letter-instruction{
+  margin-top:25px;
+  color:#ffc6ef;
+}
+
+/* MAIN */
+
+#main{
+  min-height:100vh;
+  padding:40px 20px 60px;
+  text-align:center;
+  position:relative;
+}
+
+.script{
+  font-family:cursive;
+  font-size:clamp(40px,11vw,75px);
+  color:#fff0fb;
+  text-shadow:
+    0 0 12px #ff3dcc,
+    0 0 35px #a000ff;
+}
+
+.typed{
+  min-height:120px;
+  max-width:750px;
+  margin:35px auto;
+  font-family:cursive;
+  font-size:clamp(27px,7vw,43px);
+  line-height:1.5;
+  color:#fff6fc;
+  text-shadow:0 0 15px #ff3fd0;
+}
+
+.blessing{
+  max-width:720px;
+  margin:20px auto 40px;
+  padding:25px;
+  line-height:1.8;
+  border-radius:25px;
+  border:1px solid rgba(255,90,220,.5);
+  background:rgba(255,255,255,.05);
+  box-shadow:0 0 30px rgba(255,0,190,.15);
+  color:#eee;
+}
+
+/* BALLOONS */
+
+.balloon{
+  position:absolute;
+  width:50px;
+  height:65px;
+  border-radius:50% 50% 48% 48%;
+  animation:rise 9s linear infinite;
+}
+
+.balloon::after{
+  content:"";
+  position:absolute;
+  left:24px;
+  top:62px;
+  width:1px;
+  height:90px;
+  background:white;
+}
+
+.b1{
+  left:5%;
+  top:85%;
+  background:#ff36c8;
+  box-shadow:0 0 25px #ff36c8;
+}
+
+.b2{
+  right:5%;
+  top:75%;
+  background:#754dff;
+  box-shadow:0 0 25px #754dff;
+  animation-delay:-3s;
+}
+
+.b3{
+  left:10%;
+  top:45%;
+  background:#4fffe4;
+  box-shadow:0 0 25px #4fffe4;
+  animation-delay:-6s;
+}
+
+.b4{
+  right:12%;
+  top:40%;
+  background:#ffcc4d;
+  box-shadow:0 0 25px #ffcc4d;
+  animation-delay:-2s;
+}
+
+@keyframes rise{
+  0%{
+    transform:translateY(100px);
+    opacity:0;
+  }
+  10%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* CAKE */
+
+.cake-area{
+  margin-top:45px;
+}
+
+.cake{
+  width:260px;
+  height:240px;
+  position:relative;
+  margin:20px auto;
+}
+
+.plate{
+  position:absolute;
+  bottom:0;
+  left:5%;
+  width:90%;
+  height:25px;
+  border-radius:50%;
+  background:linear-gradient(#fff,#777);
+  box-shadow:0 15px 25px #000;
+}
+
+.tier{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border:3px solid #ffb8d5;
+  background:linear-gradient(
+    90deg,
+    #66111c,
+    #ff6090 35%,
+    #ffa5c0 55%,
+    #5c1019
+  );
+  box-shadow:
+    inset 0 10px 15px rgba(255,255,255,.35),
+    0 10px 20px #000;
+  transition:1s;
+}
+
+.t1{
+  bottom:20px;
+  width:230px;
+  height:80px;
+  border-radius:20px 20px 40px 40px;
+}
+
+.t2{
+  bottom:92px;
+  width:180px;
+  height:65px;
+  border-radius:20px 20px 35px 35px;
+}
+
+.t3{
+  bottom:150px;
+  width:125px;
+  height:50px;
+  border-radius:20px 20px 30px 30px;
+}
+
+.candle{
+  position:absolute;
+  left:50%;
+  bottom:198px;
+  transform:translateX(-50%);
+  width:14px;
+  height:50px;
+  background:repeating-linear-gradient(
+    90deg,
+    #fff 0 6px,
+    #ff47c9 6px 12px
+  );
+}
+
+.flame{
+  position:absolute;
+  left:50%;
+  bottom:244px;
+  transform:translateX(-50%) rotate(45deg);
+  width:22px;
+  height:32px;
+  border-radius:70% 30% 70% 30%;
+  background:linear-gradient(#fff66d,#ff9d00,#ff2600);
+  box-shadow:0 0 30px #ff7300;
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+  to{
+    transform:translateX(-50%) rotate(35deg) scale(.8);
+  }
+}
+
+.cake.cut .t1,
+.cake.cut .t2,
+.cake.cut .t3{
+  clip-path:polygon(
+    0 0,
+    46% 0,
+    50% 100%,
+    54% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.cake.cut::after{
+  content:"🎉 CAKE CUT! 🎉";
+  position:absolute;
+  top:90px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:38px;
+  white-space:nowrap;
+  animation:pop .8s ease;
+}
+
+/* CONFETTI */
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:16px;
+  top:-20px;
+  z-index:999;
+  pointer-events:none;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translate(var(--x),110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@keyframes floatHeart{
+  50%{
+    transform:translateY(-12px) rotateY(18deg) rotateX(8deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<section id="opening">
+
+<h1 class="title">
+HAPPY BIRTHDAY<br>
+JUVE
+</h1>
+
+<div class="subtitle">
+A special surprise is waiting for you ✨
+</div>
+
+<div class="dice-heart">
+<div class="cube c1"></div>
+<div class="cube c2"></div>
+<div class="cube c3"></div>
+<div class="cube c4"></div>
+<div class="cube c5"></div>
+<div class="cube c6"></div>
+<div class="cube c7"></div>
+<div class="cube c8"></div>
+<div class="cube c9"></div>
+<div class="cube c10"></div>
+</div>
+
+<button class="start-btn" onclick="startShow()">
+START CELEBRATION ✨
+</button>
+
+<div class="tiny">
+Tap to start the surprise 🔊
+</div>
+
+</section>
+
+<section id="countdown" class="center-screen hidden">
+<div id="num" class="number">3</div>
+</section>
+
+<section id="loading" class="center-screen hidden">
+
+<div class="loader">
+<span></span>
+</div>
+
+<div class="loading-text">
+LOADING YOUR SURPRISE...
+</div>
+
+</section>
+
+<section id="letterScreen" class="center-screen hidden">
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter-instruction">
+Tap the letter to open your surprise 💌
+</div>
+
+</section>
+
+<section id="main" class="hidden">
+
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<div class="script">
+For The World's Luckiest Person...
+</div>
+
+<div id="typed" class="typed"></div>
+
+<div class="blessing">
+✨ May your smile always remain bright.
+<br><br>
+May every dream you have slowly turn into something beautiful.
+<br><br>
+May every new day bring you happiness, success, peace,
+beautiful surprises and people who truly value you.
+<br><br>
+Keep smiling, keep shining and always remember
+that you are very special. 💖
+<br><br>
+May this birthday bring more happiness than
+you can ever count. 🎂✨
+</div>
+
+<div class="cake-area">
+
+<h2 class="script" style="font-size:45px">
+Make a Birthday Wish 🎂
+</h2>
+
+<div id="cake" class="cake">
+<div class="flame"></div>
+<div class="candle"></div>
+<div class="tier t3"></div>
+<div class="tier t2"></div>
+<div class="tier t1"></div>
+<div class="plate"></div>
+</div>
+
+<button id="cutBtn" class="cut-btn" onclick="cutCake()">
+CUT THE CAKE 🎂✨
+</button>
+
+<div class="tiny">
+Tap the button to cut the cake and start the celebration
+</div>
+
+</div>
+
+<div style="margin-top:55px;font-size:17px;line-height:1.8;color:#ddd;">
+
+<b style="color:#fff">
+THANK YOU FOR WATCHING THIS ❤️
+</b>
+
+<br><br>
+
+Thank you for giving me your precious time
+to see this surprise.
+
+<br>
+
+Very very thank you. 💖
+
+<br>
+
+Stay happy and keep shining. ✨
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const opening=document.getElementById("opening");
+const countdown=document.getElementById("countdown");
+const loading=document.getElementById("loading");
+const letterScreen=document.getElementById("letterScreen");
+const main=document.getElementById("main");
+const num=document.getElementById("num");
+
+function tone(freq,duration,delay=0){
+
+try{
+
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+
+window.audioContext=window.audioContext||new AudioContext();
+
+const ctx=window.audioContext;
+
+const oscillator=ctx.createOscillator();
+
+const gain=ctx.createGain();
+
+oscillator.frequency.value=freq;
+
+oscillator.type="sine";
+
+gain.gain.setValueAtTime(
+0.001,
+ctx.currentTime+delay
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.18,
+ctx.currentTime+delay+0.02
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.001,
+ctx.currentTime+delay+duration
+);
+
+oscillator.connect(gain);
+
+gain.connect(ctx.destination);
+
+oscillator.start(ctx.currentTime+delay);
+
+oscillator.stop(ctx.currentTime+delay+duration);
+
+}catch(e){}
+
+}
+
+function fanfare(){
+
+[523,659,784,1047].forEach(
+(freq,index)=>{
+tone(freq,0.4,index*0.12);
+}
+);
+
+}
+
+function startShow(){
+
+fanfare();
+
+opening.classList.add("hidden");
+
+countdown.classList.remove("hidden");
+
+let n=3;
+
+num.textContent=n;
+
+const timer=setInterval(()=>{
+
+n--;
+
+if(n>0){
+
+num.textContent=n;
+
+tone(440,0.2);
+
+}else{
+
+clearInterval(timer);
+
+countdown.classList.add("hidden");
+
+loading.classList.remove("hidden");
+
+tone(880,0.3);
+
+setTimeout(()=>{
+
+loading.classList.add("hidden");
+
+letterScreen.classList.remove("hidden");
+
+},2600);
+
+}
+
+},1000);
+
+}
+
+function openLetter(){
+
+fanfare();
+
+letterScreen.classList.add("hidden");
+
+main.classList.remove("hidden");
+
+makeConfetti(80);
+
+typeMessage();
+
+}
+
+function typeMessage(){
+
+const text=
+"Happy Birthday to the World's Luckiest Person...\nDear JUVE 💖";
+
+const element=document.getElementById("typed");
+
+let i=0;
+
+const typing=setInterval(()=>{
+
+element.textContent+=text[i]||"";
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(typing);
+
+}
+
+},45);
+
+}
+
+function cutCake(){
+
+const cake=document.getElementById("cake");
+
+cake.classList.add("cut");
+
+const button=document.getElementById("cutBtn");
+
+button.disabled=true;
+
+button.textContent="CAKE CUT! 🎉";
+
+fanfare();
+
+makeConfetti(180);
+
+}
+
+function makeConfetti(count){
+
+const colors=[
+"#ff45c8",
+"#ffd54d",
+"#55eaff",
+"#76ff8a",
+"#ffffff",
+"#9d4dff"
+];
+
+for(let i=0;i<count;i++){
+
+const piece=document.createElement("div");
+
+piece.className="confetti";
+
+piece.style.background=colors[i%colors.length];
+
+piece.style.left=Math.random()*100+"vw";
+
+piece.style.setProperty(
+"--x",
+(Math.random()*300-150)+"px"
+);
+
+document.body.appendChild(piece);
+
+setTimeout(()=>{
+
+piece.remove();
+
+},4000);
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
